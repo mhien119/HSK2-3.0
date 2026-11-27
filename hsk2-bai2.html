@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luyện tập HSK 2 – Bài 2: 还是打车去北大吧</title>
+<title>HSK 2 – Bài 2: Sách bài tập</title>
 <style>
 :root{--bg1:#fff7ef;--bg2:#ffe3c7;--card:#ffffff;--ink:#2a1a0e;--ink2:#4f3a2a;--muted:#7a6553;--line:#f1d5ba;--acc:#e8782a;--acc-d:#b4561a;--on-acc:#ffffff;--soft:#fff1e3;--ok:#1b6e3e;--okbg:#e1f3e7;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4d6;color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg1:#1c140d;--bg2:#2a1d12;--card:#261b12;--ink:#f6ebe1;--ink2:#dccbbb;--muted:#b09a87;--line:#4a3726;--acc:#f19a5a;--acc-d:#ffbf8f;--on-acc:#22160c;--soft:#33251a;--ok:#7fd9a1;--okbg:#18351f;--bad:#ff8a80;--badbg:#3a1e1c;--warn:#ffd277;--warnbg:#3a2f12;color-scheme:dark}}
@@ -31,6 +31,34 @@ h1 .zh{display:block;font-size:.72em;color:var(--acc);margin-top:4px}
 .hz{display:block;font-size:20px;line-height:1.35;font-weight:600}
 .vi{display:block;color:var(--ink2);font-size:13.5px}
 body.nopy .py{display:none}
+.secB{background:var(--acc-d)}
+.subh{margin:16px 0 4px;font-size:15.5px;color:var(--acc-d)}
+.rq .lvl{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--soft);color:var(--acc-d)}
+.prompt{font-size:17px;font-weight:700;margin:2px 0 6px}
+.bighz{font-size:40px;font-weight:600;line-height:1.2;margin:2px 0 6px}
+.pic{max-width:420px;margin:4px 0 8px}.pic svg{display:block;width:100%;height:auto;border-radius:12px}
+.passage{background:var(--soft);border-radius:12px;padding:10px 14px;margin:6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.chips.stack{flex-direction:column;align-items:stretch}
+.clab{min-width:72px;font-weight:700;color:var(--muted);font-size:14px}
+.chip{font:inherit;font-weight:400;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.chip .L{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--acc);color:var(--on-acc);font-size:13px}
+.chip .hz{font-size:19px}.chip .py{font-size:12.5px}.chip .vi{font-size:13px}.chip .vt{font-size:15px}
+.chip.sel{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 2px var(--acc) inset}
+.chip.right{border-color:var(--ok);background:var(--okbg)}.chip.wrong{border-color:var(--bad);background:var(--badbg)}
+.q.done .chip,.q.done .tile{cursor:default}
+.q.done .tiles{display:none}
+.tiles,.built{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;align-items:center;margin:6px 0}
+.built{border:2px dashed var(--line);border-radius:12px;padding:6px 8px}
+.built:empty::before{content:"Câu của bạn sẽ hiện ở đây";color:var(--muted);font-size:14px}
+.tile{font:inherit;font-size:20px;font-weight:600;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.tile.on{background:var(--soft);border-color:var(--acc)}.tile[disabled]{visibility:hidden}
+body.nopy .chip .py{display:none}
+/* Chữ Hán: KaiTi */
+.hz,.bighz,.tile,.comp b,.reflist .rad,.ans input,h1 .zh,.sec .zh,.part>h3 .zh,.instr .z,.subh .zh{font-family:"KaiTi","楷体","STKaiti","华文楷体","Kaiti SC","Kaiti TC","BiauKai","AR PL UKai CN",serif;font-weight:400}
+.hz{font-size:21px}.chip .hz{font-size:21px}.bighz{font-size:44px}.tile{font-size:22px}
+
+
 .line{margin:4px 0}
 .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .opts.cols3>.opt{flex:1 1 150px}
@@ -225,19 +253,98 @@ async function playQ(n,btn,st){
     s.start(0,c[0],c[1]-c[0]);
   }catch(e){ if(cur===me) cur=null; done(); st.textContent='Không phát được âm thanh. Hãy bật loa và mở bằng Chrome hoặc Safari.'; document.querySelectorAll('.audioerr').forEach(x=>x.hidden=false); }
 }
+/* ===== Phần B · Ôn tập: hiển thị + chấm ===== */
+let revAns={}; const REV=[];   // REV: {id, kind, q, units, el}
+try{const s=JSON.parse(localStorage.getItem(STORE)||'null'); if(s&&s.b) revAns=s.b;}catch(e){}
+function chipRow(label,id,choices,onPick){
+  const row=el('div',{class:'chips'}); if(label) row.append(el('span',{class:'clab'},label));
+  choices.forEach((c,i)=>{ const b=el('button',{type:'button',class:'chip'+(revAns[id]===i?' sel':''),'data-i':i,html:c});
+    b.addEventListener('click',()=>{ if(row.closest('.q').classList.contains('done')) return; revAns[id]=i; row.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===b)); onPick&&onPick(); updateProg(); save(); });
+    row.append(b); });
+  return row;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const wordHtml=o=>(o.hz?'<span class="py">'+esc(o.py||'')+'</span><span class="hz">'+esc(o.hz)+'</span>':'')+(o.vi?'<span class="'+(o.hz?'vi':'vt')+'">'+esc(o.vi)+'</span>':'');
+function revQuestion(q,id,label){
+  const card=el('div',{class:'q rq',id:'rq-'+id},el('h4',{},el('span',{class:'n'},label),q.level?el('span',{class:'lvl'},q.level):''));
+  if(q.pic) card.append(el('div',{class:'pic',html:PICS[q.pic]}));
+  if(q.prompt) card.append(el('div',{class:'prompt'},q.prompt));
+  (q.stem||[]).forEach(s=>card.append(stemEl(s)));
+  let units=1;
+  if(q.kind==='dual'){
+    card.append(el('div',{class:'bighz'},q.hz));
+    card.append(chipRow('Phiên âm',id+'p',q.py.map(esc)));
+    card.append(chipRow('Nghĩa',id+'m',q.mean.map(esc)));
+    units=2;
+  } else if(q.kind==='mc'||q.kind==='fill'||q.kind==='tf'){
+    const opts=q.kind==='tf'?[{vi:'Đúng 对'},{vi:'Sai 错'}]:(q.kind==='fill'?q.bank:q.opts);
+    card.append(chipRow('',id,opts.map((o,i)=>'<b class="L">'+'ABCDE'[i]+'</b>'+wordHtml(o))));
+    card.querySelector('.chips').classList.add(q.kind==='fill'?'wrapc':'stack');
+  } else if(q.kind==='order'){
+    if(!Array.isArray(revAns[id])) revAns[id]=[];
+    const built=el('div',{class:'built'}), pool=el('div',{class:'tiles'});
+    const draw=()=>{ built.innerHTML=''; pool.innerHTML='';
+      revAns[id].forEach((ti,pos)=>{ const b=el('button',{type:'button',class:'tile on'},q.tiles[ti]); b.addEventListener('click',()=>{ if(card.classList.contains('done')) return; revAns[id].splice(pos,1); draw(); updateProg(); save(); }); built.append(b); });
+      q.tiles.forEach((t,ti)=>{ const used=revAns[id].includes(ti); const b=el('button',{type:'button',class:'tile'},t); if(used) b.disabled=true;
+        b.addEventListener('click',()=>{ if(card.classList.contains('done')) return; revAns[id].push(ti); draw(); updateProg(); save(); }); pool.append(b); }); };
+    draw(); card.append(pool,built);
+  }
+  card.append(el('div',{class:'fb',hidden:''}));
+  REV.push({id,q,units,el:card});
+  return card;
+}
+function renderReview(app){
+  REV.length=0;
+  app.append(el('h2',{class:'sec secB'},el('span',{class:'zh'},REVIEW.title),REVIEW.vi));
+  let n=0;
+  REVIEW.parts.forEach(p=>{
+    const part=el('section',{class:'part card'},el('h3',{},el('span',{class:'zh'},p.zh),p.vi));
+    if(p.iv) part.append(el('p',{class:'instr'},p.iv));
+    if(p.passage){ const ps=el('div',{class:'passage'}); p.passage.forEach(s=>ps.append(stemEl(s))); part.append(ps); }
+    const groups=p.sub?p.groups:[{qs:p.qs}];
+    groups.forEach((g,gi)=>{
+      if(g.vi) part.append(el('h5',{class:'subh'},g.vi));
+      g.qs.forEach((q,qi)=>{ n++; if(q.kind==='fill') q.bank=g.bank; part.append(revQuestion(q,p.id+'_'+gi+'_'+qi,n)); });
+    });
+    app.append(part);
+  });
+}
+const revUnits=()=>REV.reduce((t,r)=>t+r.units,0);
+function revDone(){ return REV.reduce((t,r)=>{ if(r.q.kind==='dual') return t+(revAns[r.id+'p']!=null)+(revAns[r.id+'m']!=null);
+  if(r.q.kind==='order') return t+((revAns[r.id]||[]).length===r.q.tiles.length?1:0); return t+(revAns[r.id]!=null?1:0); },0); }
+function revGrade(){
+  let got=0; const det=[];
+  REV.forEach((r,i)=>{ const q=r.q, c=r.el, fb=c.querySelector('.fb'); let pts=0, ansTxt='';
+    c.classList.add('done'); fb.hidden=false;
+    if(q.kind==='dual'){ const okp=revAns[r.id+'p']===q.pa, okm=revAns[r.id+'m']===q.ma; pts=okp+okm;
+      const rows=c.querySelectorAll('.chips');
+      rows[0].querySelectorAll('.chip').forEach((b,k)=>{ if(k===q.pa) b.classList.add('right'); else if(b.classList.contains('sel')) b.classList.add('wrong'); });
+      rows[1].querySelectorAll('.chip').forEach((b,k)=>{ if(k===q.ma) b.classList.add('right'); else if(b.classList.contains('sel')) b.classList.add('wrong'); });
+      ansTxt=q.py[q.pa]+' – '+q.mean[q.ma]; }
+    else if(q.kind==='order'){ const s=(revAns[r.id]||[]).map(k=>q.tiles[k]).join(''); pts=q.ans.includes(s)?1:0; ansTxt=q.ans[0]+'。'; }
+    else { const k='ABCDE'.indexOf(q.ans); pts=revAns[r.id]===k?1:0;
+      c.querySelectorAll('.chip').forEach((b,j)=>{ if(j===k) b.classList.add('right'); else if(b.classList.contains('sel')) b.classList.add('wrong'); });
+      const o=q.kind==='tf'?{vi:['Đúng','Sai'][k]}:(q.kind==='fill'?q.bank[k]:q.opts[k]); ansTxt=q.ans+(o.hz?' · '+o.hz:o.vi?' · '+o.vi:''); }
+    got+=pts; c.classList.remove('ok','bad'); c.classList.add(pts===r.units?'ok':'bad');
+    fb.textContent=(pts===r.units?'✓ Đúng':'✗ '+(r.units===2?'Được '+pts+'/2. ':'')+'Đáp án: ')+(pts===r.units?'':ansTxt);
+    det.push((i+1)+':'+pts+'/'+r.units);
+  });
+  return {got,of:revUnits(),det:det.join(' ')};
+}
+
 function render(){
   stopAudio();
   const app=document.getElementById('app'); app.innerHTML='';
   app.append(
     el('a',{href:'./',class:'back'},'← Mục lục các bài'),
-    el('h1',{},'Luyện tập và kiểm tra mô phỏng – '+LESSON_LABEL,el('span',{class:'zh'},LESSON_ZH)),
-    el('p',{class:'sub'},'Sổ tay học và luyện tập New HSK 2 · 模拟测练 · Nghe (10 câu) · Đọc (14 câu) · Viết (6 câu)'),
+    el('h1',{},(TOTAL?'Sách bài tập · Luyện tập và kiểm tra – ':'Luyện tập bổ sung – ')+LESSON_LABEL,el('span',{class:'zh'},LESSON_ZH)),
+    el('p',{class:'sub'},TOTAL?'Sổ tay học và luyện tập New HSK 2 · 模拟测练 · Nghe (10 câu) · Đọc (14 câu) · Viết (6 câu)':'Giáo trình New HSK 2 · Từ vựng, ngữ pháp, dịch và đọc hiểu theo bài'),
     el('div',{class:'card'},
       el('div',{class:'who'},el('label',{for:'name'},'Họ và tên:'),el('input',{type:'text',id:'name',placeholder:'Nhập họ tên của bạn',autocomplete:'name'})),
       el('div',{class:'who',style:'margin-top:8px'},el('label',{for:'cls'},'Lớp:'),el('input',{type:'text',id:'cls',placeholder:'Ví dụ: HSK2-K15',autocomplete:'off'})),
       el('ul',{class:'how'},
-        el('li',{},'Làm lần lượt phần Nghe, Đọc, Viết. Mỗi câu chọn một đáp án; riêng câu 28–30 gõ chữ Hán.'),
-        el('li',{},'Phần Nghe: bấm “▶ Nghe câu…”. Đoạn ghi âm đã đọc sẵn 2 lần. Hãy bật loa hoặc đeo tai nghe.'),
+        ...(TOTAL?[el('li',{},'Làm lần lượt phần Nghe, Đọc, Viết. Mỗi câu chọn một đáp án; riêng câu 28–30 gõ chữ Hán.'),
+        el('li',{},'Phần Nghe: bấm “▶ Nghe câu…”. Đoạn ghi âm đã đọc sẵn 2 lần. Hãy bật loa hoặc đeo tai nghe.')]:[el('li',{},'Gồm 7 dạng bài. Bấm chọn đáp án; ở dạng sắp xếp câu, bấm lần lượt các ô từ.'),el('li',{},'Có thể bấm “Ẩn phiên âm” ở cuối trang để tự luyện đọc chữ Hán.')]),
         el('li',{},'Bài làm được tự lưu trên máy. Bấm “Nộp bài và chấm điểm” khi xong.'))));
   let last='';
   parts.forEach(p=>{
@@ -263,6 +370,7 @@ function render(){
     });
     app.append(part);
   });
+  if(typeof REVIEW!=='undefined') renderReview(app);
   app.append(el('div',{class:'bar'},el('span',{class:'prog',id:'prog'},'Đã làm 0/'+TOTAL),
     el('div',{class:'btns'},el('button',{class:'ghost',id:'pytog',type:'button'},document.body.classList.contains('nopy')?'Hiện phiên âm':'Ẩn phiên âm'),el('button',{class:'primary',id:'submit',type:'button'},'Nộp bài và chấm điểm'))),
     el('section',{class:'card',id:'result',hidden:''}));
@@ -270,8 +378,8 @@ function render(){
 }
 const norm=s=>(s||'').replace(/[\s（）()　]/g,'');
 function answers(){const a={};for(let n=1;n<=TOTAL;n++){const w=document.getElementById('w'+n); if(w){a[n]=norm(w.value);continue;} const c=document.querySelector('input[name=q'+n+']:checked');a[n]=c?c.value:'';}return a;}
-function save(){const name=document.getElementById('name').value,cls=document.getElementById('cls').value;try{localStorage.setItem(STORE,JSON.stringify({a:answers(),nopy:document.body.classList.contains('nopy')}));localStorage.setItem(STUDENT,JSON.stringify({name,cls}));}catch(e){}}
-function updateProg(){const n=Object.values(answers()).filter(Boolean).length;document.getElementById('prog').textContent='Đã làm '+n+'/'+TOTAL;}
+function save(){const name=document.getElementById('name').value,cls=document.getElementById('cls').value;try{localStorage.setItem(STORE,JSON.stringify({a:answers(),b:revAns,nopy:document.body.classList.contains('nopy')}));localStorage.setItem(STUDENT,JSON.stringify({name,cls}));}catch(e){}}
+function updateProg(){const n=Object.values(answers()).filter(Boolean).length+revDone();document.getElementById('prog').textContent='Đã làm '+n+'/'+(TOTAL+revUnits());}
 function bind(){
   document.querySelectorAll('.q input[type=radio]').forEach(r=>r.addEventListener('change',()=>{
     document.querySelectorAll('input[name='+r.name+']').forEach(x=>x.closest('.opt').classList.toggle('sel',x.checked)); updateProg();save();}));
@@ -289,7 +397,7 @@ function bind(){
 }
 function submit(force){
   stopAudio();
-  const a=answers(); const left=Object.values(a).filter(x=>!x).length;
+  const a=answers(); const left=Object.values(a).filter(x=>!x).length+revUnits()-revDone();
   if(SHEET_URL && !(document.getElementById('name').value||'').trim()){
     const res=document.getElementById('result'); res.hidden=false; res.innerHTML='';
     res.append(el('div',{class:'alert'},'Bạn hãy nhập họ tên (và lớp) ở đầu trang trước khi nộp, để cô biết bài của ai.'));
@@ -312,26 +420,28 @@ function submit(force){
     card.querySelectorAll('input').forEach(i=>i.disabled=true);
     rows.push({n,st,mine:a[n]||'–',key});
   }
+  const RB=REV.length?revGrade():null;
   const name=(document.getElementById('name').value||'').trim(), cls=(document.getElementById('cls').value||'').trim();
   const got=SECS.reduce((t,s)=>t+sc[s.id].got,0), of=SECS.reduce((t,s)=>t+sc[s.id].of,0);
   const res=document.getElementById('result'); res.hidden=false; res.innerHTML='';
   const box=(lab,v,o,cls)=>el('div',{class:'score '+(cls||'')},el('div',{class:'lab'},lab),o?el('div',{class:'big',html:v+'<small> /'+o+'</small>'}):el('div',{class:'big',html:'<small>chưa chấm</small>'}),el('div',{class:'meter'},el('i',{style:'width:'+(o?v/o*100:0)+'%'})));
   res.append(el('h2',{style:'margin:0 0 4px;color:var(--acc-d)'},'Kết quả'+(name?' của '+name:'')),
-    el('div',{class:'scores'},...SECS.map(s=>box(s.vi+' (câu '+s.from+'–'+s.to+')',sc[s.id].got,sc[s.id].of)),box('Tổng điểm',got,of,'total')));
-  if(of<TOTAL) res.append(el('p',{class:'small'},'Có '+(TOTAL-of)+' câu chưa có đáp án nên chưa tính điểm; giáo viên sẽ chấm sau.'));
+    el('div',{class:'scores'},...SECS.map(s=>box(s.vi+' (câu '+s.from+'–'+s.to+')',sc[s.id].got,sc[s.id].of)),...(TOTAL?[box('Tổng điểm',got,of,'total')]:[]),...(RB?[box('Luyện tập bổ sung',RB.got,RB.of,TOTAL?'':'total')]:[])));
+  if(TOTAL&&of<TOTAL) res.append(el('p',{class:'small'},'Có '+(TOTAL-of)+' câu chưa có đáp án nên chưa tính điểm; giáo viên sẽ chấm sau.'));
   const rv=el('div',{class:'review'}); rows.forEach(r=>rv.append(el('div',{class:r.st},'Câu '+r.n+': '+(r.st==='ok'?'✓ '+r.mine:r.st==='na'?r.mine:'✗ '+r.mine+' → '+r.key)))); res.append(rv);
-  const text=['HSK 2 – '+LESSON_LABEL+': Luyện tập và kiểm tra mô phỏng','Họ và tên: '+(name||'(chưa nhập)'),'Lớp: '+(cls||'(chưa nhập)'),...SECS.map(s=>s.vi+': '+(sc[s.id].of?sc[s.id].got+'/'+sc[s.id].of:'chưa chấm')),'Tổng: '+got+'/'+of,'Chi tiết: '+rows.map(r=>r.n+':'+r.mine+(r.st==='ok'?'✓':r.st==='bad'?'✗':'')).join(' ')].join('\n');
+  const text=['HSK 2 – '+LESSON_LABEL+(TOTAL?': Sách bài tập':': Luyện tập bổ sung'),'Họ và tên: '+(name||'(chưa nhập)'),'Lớp: '+(cls||'(chưa nhập)'),...(RB?['Luyện tập bổ sung: '+RB.got+'/'+RB.of]:[]),...SECS.map(s=>s.vi+': '+(sc[s.id].of?sc[s.id].got+'/'+sc[s.id].of:'chưa chấm')),...(TOTAL?['Tổng: '+got+'/'+of]:[]),'Chi tiết: '+rows.map(r=>r.n+':'+r.mine+(r.st==='ok'?'✓':r.st==='bad'?'✗':'')).join(' ')].join('\n');
   const act=el('div',{class:'actions'});
   const ta=el('textarea',{readonly:'',rows:'6',hidden:'',style:'width:100%;margin-top:8px;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)'}); ta.value=text;
   const cp=el('button',{class:'primary',type:'button'},'Sao chép kết quả gửi cô'); cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);cp.textContent='Đã sao chép';}catch(e){ta.hidden=false;ta.select();cp.textContent='Hãy sao chép thủ công bên dưới';}});
-  const again=el('button',{class:'ghost',type:'button'},'Làm lại'); again.addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch(e){} render(); window.scrollTo({top:0,behavior:'smooth'});});
+  const again=el('button',{class:'ghost',type:'button'},'Làm lại'); again.addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch(e){} revAns={}; render(); window.scrollTo({top:0,behavior:'smooth'});});
   act.append(cp,again); res.append(act,ta);
   /* lưu điểm cho trang mục lục */
   try{const all=JSON.parse(localStorage.getItem(RESULTS)||'{}'); const prev=all[LESSON_ID]||{};
-    all[LESSON_ID]={got,of,at:Date.now(),best:Math.max(prev.best||0,got),times:(prev.times||0)+1}; localStorage.setItem(RESULTS,JSON.stringify(all));}catch(e){}
+    const G=TOTAL?got:(RB?RB.got:0),O=TOTAL?of:(RB?RB.of:0); all[LESSON_ID]={got:G,of:O,at:Date.now(),best:Math.max(prev.best||0,G),times:(prev.times||0)+1}; localStorage.setItem(RESULTS,JSON.stringify(all));}catch(e){}
   /* gửi kết quả về Google Sheets của cô */
   if(SHEET_URL){
-    const payload={name,cls,lesson:LESSON_LABEL,L:sc.L.of?sc.L.got:'',R:sc.R.of?sc.R.got:'',W:sc.W.of?sc.W.got:'',total:got,of,detail:rows.map(r=>r.n+':'+r.mine+(r.st==='ok'?'✓':r.st==='bad'?'✗':'')).join(' ')};
+    const v=k=>sc[k]&&sc[k].of?sc[k].got:'';
+    const payload={name,cls,lesson:LESSON_LABEL+(TOTAL?' · Sách bài tập':' · Bổ sung'),L:v('L'),R:v('R'),W:v('W'),B:RB?RB.got:'',Bof:RB?RB.of:'',total:TOTAL?got:'',of:TOTAL?of:'',detail:rows.map(r=>r.n+':'+r.mine+(r.st==='ok'?'✓':r.st==='bad'?'✗':'')).join(' ')+(RB?' | B '+RB.det:'')};
     const st=el('p',{class:'sendst'},''); res.insertBefore(st,res.querySelector('.scores'));
     const send=()=>{ st.className='sendst wait'; st.textContent='Đang gửi kết quả cho cô…';
       fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})

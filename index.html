@@ -5,37 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện tập New HSK 2</title>
 <style>
-:root{--bg1:#fff7ef;--bg2:#ffe3c7;--card:#fff;--ink:#2a1a0e;--ink2:#4f3a2a;--muted:#7a6553;--line:#f1d5ba;--acc:#e8782a;--acc-d:#b4561a;--on-acc:#fff;--soft:#fff1e3;color-scheme:light}
-@media (prefers-color-scheme: dark){:root{--bg1:#1c140d;--bg2:#2a1d12;--card:#261b12;--ink:#f6ebe1;--ink2:#dccbbb;--muted:#b09a87;--line:#4a3726;--acc:#f19a5a;--acc-d:#ffbf8f;--on-acc:#22160c;--soft:#33251a;color-scheme:dark}}
+:root{--bg1:#fff7ef;--bg2:#ffe3c7;--card:#fff;--ink:#2a1a0e;--ink2:#4f3a2a;--muted:#7a6553;--line:#f1d5ba;--acc:#e8782a;--acc-d:#b4561a;--on-acc:#fff;--soft:#fff1e3;--ok:#1b6e3e;--okbg:#e1f3e7;--blue:#2f6db5;--bluebg:#e6effa;--teal:#13806f;--tealbg:#e0f3ef;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg1:#1c140d;--bg2:#2a1d12;--card:#261b12;--ink:#f6ebe1;--ink2:#dccbbb;--muted:#b09a87;--line:#4a3726;--acc:#f19a5a;--acc-d:#ffbf8f;--on-acc:#22160c;--soft:#33251a;--ok:#7fd9a1;--okbg:#18351f;--blue:#8fb8ef;--bluebg:#1d2a3c;--teal:#6fd6c4;--tealbg:#16302b;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(var(--bg1),var(--bg2)) fixed;background-color:var(--bg2);color:var(--ink);font:16px/1.5 "Segoe UI","Noto Sans","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;min-height:100vh}
-.wrap{max-width:900px;margin:0 auto;padding:28px 16px 40px}
+.wrap{max-width:960px;margin:0 auto;padding:28px 16px 40px}
 h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:0 0 4px;color:var(--acc-d)}
 h1 .zh{display:block;font-size:.6em;color:var(--acc);margin-top:6px}
-.sub{color:var(--muted);margin:0 0 18px}
+.sub{color:var(--muted);margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font-size:14px;color:var(--ink2)}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sum{font-weight:700;color:var(--acc-d);margin:0 0 10px;min-height:1.5em}
 .search{width:100%;padding:12px 14px;font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-bottom:14px}
 .search:focus{outline:none;border-color:var(--acc)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.item{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:inherit;min-height:84px}
-a.item:hover,a.item:focus-visible{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset;outline:none}
-.num{flex:none;width:48px;height:48px;border-radius:12px;background:var(--acc);color:var(--on-acc);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
-.item.off{opacity:.55}
-.item.off .num{background:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.item{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.head{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on-acc);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800}
 .t{min-width:0}
 .t .hz{display:block;font-size:18px;font-weight:600;line-height:1.3}
 .t .vi{display:block;font-size:14px;color:var(--ink2)}
-.t .st{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:8px;background:var(--soft);color:var(--acc-d)}
-.item.off .t .st{color:var(--muted)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns.one{grid-template-columns:1fr}
+.go{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:11px;border:2px solid var(--line);text-decoration:none;color:var(--ink);min-height:58px}
+.go .k{font-weight:700;font-size:14.5px}
+.go .st{font-size:12.5px;color:var(--muted)}
+a.go.book{border-color:var(--acc);background:var(--soft)} a.go.book .k{color:var(--acc-d)}
+a.go.extra{border-color:var(--blue);background:var(--bluebg)} a.go.extra .k{color:var(--blue)}
+a.go.cards{border-color:var(--teal);background:var(--tealbg)} a.go.cards .k{color:var(--teal)}
+.go.cards{grid-column:1/-1}
+a.go:hover,a.go:focus-visible{outline:none;box-shadow:0 0 0 2px currentColor inset}
+span.go{opacity:.5;border-style:dashed}
+.go.done .st{color:var(--ok);font-weight:700}
+
+.t .hz,h1 .zh{font-family:"KaiTi","楷体","STKaiti","华文楷体","Kaiti SC","Kaiti TC","BiauKai","AR PL UKai CN",serif;font-weight:400}
+.t .hz{font-size:20px}
 .foot{margin-top:22px;color:var(--muted);font-size:13.5px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Luyện tập New HSK 2<span class="zh">新HSK教程 2 · 模拟测练</span></h1>
-  <p class="sub">Chọn bài muốn làm. Mỗi bài gồm phần Nghe, Đọc, Viết và tự chấm điểm khi nộp.</p>
+  <h1>Luyện tập New HSK 2<span class="zh">新HSK教程 2</span></h1>
+  <p class="sub">Mỗi bài có ba phần: học thẻ trước, rồi làm bài tập. Bài làm tự chấm điểm khi nộp.</p>
+  <div class="legend"><span><b style="background:var(--teal)"></b>Thẻ ôn tập: từ mới, cấu trúc, câu bài khóa</span><span><b style="background:var(--acc)"></b>Sách bài tập: Nghe, Đọc, Viết theo sổ tay luyện tập</span><span><b style="background:var(--blue)"></b>Luyện tập bổ sung: từ vựng, ngữ pháp, dịch, đọc hiểu theo giáo trình</span></div>
+  <p class="sum" id="sum"></p>
   <input class="search" id="q" type="search" placeholder="Tìm bài (số bài, chữ Hán hoặc tiếng Việt)…" aria-label="Tìm bài">
   <div class="list" id="list"></div>
-  <p class="foot" id="foot">Bài hiện màu xám là bài chưa có, giáo viên sẽ cập nhật dần.</p>
+  <p class="foot">Phần mờ là phần chưa có, giáo viên sẽ cập nhật dần. Dấu ✓ và điểm chỉ lưu trên máy này.</p>
 </div>
 <script>
 {
@@ -57,31 +73,39 @@ const LESSONS=[
  [15,'我想再去一次中国','Em muốn đi Trung Quốc một lần nữa'],
  ['thi-thu','HSK（二级）模拟试卷','Bài thi mô phỏng HSK (Cấp 2)']
 ];
-const file=n=>'hsk2-'+(typeof n==='number'?'bai'+n:n)+'.html';
+let RES={}; try{RES=JSON.parse(localStorage.getItem('hsk2_results')||'{}')||{};}catch(e){}
+const mk=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
 const list=document.getElementById('list');
+const links=[];
 const cards=LESSONS.map(([n,hz,vi])=>{
-  const a=document.createElement('div'); a.className='item off'; a.dataset.s=(n+' bài '+n+' '+hz+' '+vi).toLowerCase();
-  const num=document.createElement('span'); num.className='num'; num.textContent=typeof n==='number'?n:'试';
-  const t=document.createElement('span'); t.className='t';
-  const h=document.createElement('span'); h.className='hz'; h.textContent=hz;
-  const v=document.createElement('span'); v.className='vi'; v.textContent=(typeof n==='number'?'Bài '+n+' · ':'')+vi;
-  const st=document.createElement('span'); st.className='st'; st.textContent='Đang kiểm tra…';
-  t.append(h,v,st); a.append(num,t); list.append(a);
-  return {n,el:a,st};
+  const isNum=typeof n==='number';
+  const it=mk('div','item'); it.dataset.s=(n+' bài '+n+' '+hz+' '+vi).toLowerCase();
+  const head=mk('div','head'); const num=mk('span','num',isNum?n:'试'); const t=mk('span','t');
+  t.append(mk('span','hz',hz),mk('span','vi',(isNum?'Bài '+n+' · ':'')+vi)); head.append(num,t);
+  const btns=mk('div','btns'+(isNum?'':' one'));
+  const slots=isNum?[{file:'hsk2-bai'+n+'-the.html',id:'bai'+n+'-the',cls:'cards',k:'Thẻ ôn tập'},{file:'hsk2-bai'+n+'.html',id:'bai'+n,cls:'book',k:'Sách bài tập'},{file:'hsk2-bai'+n+'-on.html',id:'bai'+n+'-on',cls:'extra',k:'Luyện tập bổ sung'}]
+                   :[{file:'hsk2-thi-thu.html',id:'thi-thu',cls:'book',k:'Làm bài thi thử'}];
+  slots.forEach(sl=>{ const ph=mk('span','go '+sl.cls); ph.append(mk('span','k',sl.k),mk('span','st','Đang kiểm tra…')); btns.append(ph); links.push({sl,el:ph}); });
+  it.append(head,btns); list.append(it); return it;
 });
-function enable(c){
-  const a=document.createElement('a'); a.href=file(c.n); a.className='item'; a.dataset.s=c.el.dataset.s;
-  while(c.el.firstChild) a.append(c.el.firstChild);
-  c.el.replaceWith(a); c.el=a; c.st.textContent='Vào làm bài →';
+function updSum(){
+  const ex=links.filter(l=>l.el.tagName==='A'&&l.sl.cls!=='cards'); const open=ex.length, done=ex.filter(l=>l.el.classList.contains('done')).length;
+  document.getElementById('sum').textContent=open?('Bạn đã nộp '+done+'/'+open+' phần đang mở.'):'';
 }
-cards.forEach(c=>{
-  fetch(file(c.n),{method:'HEAD',cache:'no-store'})
-    .then(r=>{ if(r.ok) enable(c); else c.st.textContent='Sắp có'; })
-    .catch(()=>{ c.st.textContent='Sắp có'; });
+links.forEach(l=>{
+  fetch(l.sl.file,{method:'HEAD',cache:'no-store'}).then(r=>{
+    if(!r.ok){ l.el.querySelector('.st').textContent='Sắp có'; return; }
+    const a=mk('a','go '+l.sl.cls); a.href=l.sl.file; while(l.el.firstChild) a.append(l.el.firstChild); l.el.replaceWith(a); l.el=a;
+    const r2=RES[l.sl.id];
+    if(r2&&r2.total!=null){ a.querySelector('.st').textContent=r2.known?('Đã thuộc '+r2.known+'/'+r2.total+' thẻ'):'Học thẻ →'; if(r2.known===r2.total) a.classList.add('done'); }
+    else if(r2&&r2.of){ a.classList.add('done'); a.querySelector('.st').textContent='✓ Đã nộp · '+r2.got+'/'+r2.of+(r2.times>1&&r2.best>r2.got?' (cao nhất '+r2.best+')':''); }
+    else a.querySelector('.st').textContent=l.sl.cls==='cards'?'Học thẻ →':'Vào làm bài →';
+    updSum();
+  }).catch(()=>{ l.el.querySelector('.st').textContent='Sắp có'; });
 });
 document.getElementById('q').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
-  cards.forEach(c=>{ c.el.style.display=!q||c.el.dataset.s.includes(q)?'':'none'; });
+  cards.forEach(c=>{ c.style.display=!q||c.dataset.s.includes(q)?'':'none'; });
 });
 }
 </script>
