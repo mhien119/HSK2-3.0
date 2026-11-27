@@ -15,6 +15,7 @@ body{margin:0;background:linear-gradient(var(--bg1),var(--bg2)) fixed;background
 h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:8px 0 4px;color:var(--acc-d)}
 h1 .zh{display:block;font-size:.72em;color:var(--acc);margin-top:4px}
 .sub{color:var(--muted);margin:0 0 14px}
+.back{display:inline-block;color:var(--acc-d);font-weight:700;text-decoration:none;padding:6px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .who{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .who input{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
@@ -219,6 +220,7 @@ function render(){
   stopAudio();
   const app=document.getElementById('app'); app.innerHTML='';
   app.append(
+    el('a',{href:'./',class:'back'},'← Mục lục các bài'),
     el('h1',{},'Luyện tập và kiểm tra mô phỏng – Bài 1',el('span',{class:'zh'},'她请我们吃了北京烤鸭')),
     el('p',{class:'sub'},'Sổ tay học và luyện tập New HSK 2 · 模拟测练 · Nghe (10 câu) · Đọc (14 câu) · Viết (6 câu)'),
     el('div',{class:'card'},

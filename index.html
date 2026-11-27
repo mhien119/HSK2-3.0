@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập New HSK 2</title>
+<style>
+:root{--bg1:#fff7ef;--bg2:#ffe3c7;--card:#fff;--ink:#2a1a0e;--ink2:#4f3a2a;--muted:#7a6553;--line:#f1d5ba;--acc:#e8782a;--acc-d:#b4561a;--on-acc:#fff;--soft:#fff1e3;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg1:#1c140d;--bg2:#2a1d12;--card:#261b12;--ink:#f6ebe1;--ink2:#dccbbb;--muted:#b09a87;--line:#4a3726;--acc:#f19a5a;--acc-d:#ffbf8f;--on-acc:#22160c;--soft:#33251a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(var(--bg1),var(--bg2)) fixed;background-color:var(--bg2);color:var(--ink);font:16px/1.5 "Segoe UI","Noto Sans","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:0 0 4px;color:var(--acc-d)}
+h1 .zh{display:block;font-size:.6em;color:var(--acc);margin-top:6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.search{width:100%;padding:12px 14px;font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-bottom:14px}
+.search:focus{outline:none;border-color:var(--acc)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.item{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:inherit;min-height:84px}
+a.item:hover,a.item:focus-visible{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset;outline:none}
+.num{flex:none;width:48px;height:48px;border-radius:12px;background:var(--acc);color:var(--on-acc);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.item.off{opacity:.55}
+.item.off .num{background:var(--muted)}
+.t{min-width:0}
+.t .hz{display:block;font-size:18px;font-weight:600;line-height:1.3}
+.t .vi{display:block;font-size:14px;color:var(--ink2)}
+.t .st{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:8px;background:var(--soft);color:var(--acc-d)}
+.item.off .t .st{color:var(--muted)}
+.foot{margin-top:22px;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Luyện tập New HSK 2<span class="zh">新HSK教程 2 · 模拟测练</span></h1>
+  <p class="sub">Chọn bài muốn làm. Mỗi bài gồm phần Nghe, Đọc, Viết và tự chấm điểm khi nộp.</p>
+  <input class="search" id="q" type="search" placeholder="Tìm bài (số bài, chữ Hán hoặc tiếng Việt)…" aria-label="Tìm bài">
+  <div class="list" id="list"></div>
+  <p class="foot" id="foot">Bài hiện màu xám là bài chưa có, giáo viên sẽ cập nhật dần.</p>
+</div>
+<script>
+{
+const LESSONS=[
+ [1,'她请我们吃了北京烤鸭','Chị ấy đã mời chúng em ăn vịt quay Bắc Kinh'],
+ [2,'还是打车去北大吧','Chúng ta vẫn nên gọi taxi đi Đại học Bắc Kinh nhé'],
+ [3,'我想去西安旅游','Em muốn đi Tây An du lịch'],
+ [4,'你穿红色的很好看','Con mặc đồ màu đỏ rất đẹp'],
+ [5,'第一次去中国朋友家','Lần đầu đến thăm nhà bạn người Trung Quốc'],
+ [6,'小雪，生日快乐！','Chúc mừng sinh nhật Tiểu Tuyết!'],
+ [7,'他篮球打得很好','Bạn ấy chơi bóng rổ rất hay'],
+ [8,'虽然你忘了，但是我记得','Mặc dù em quên, nhưng anh vẫn nhớ'],
+ [9,'我去买杯奶茶','Em đi mua một cốc trà sữa'],
+ [10,'就要考试了','Sắp thi rồi'],
+ [11,'我最喜欢吃中国菜','Em thích ăn món Trung Quốc nhất'],
+ [12,'这里比北京冷多了','Ở đây lạnh hơn Bắc Kinh nhiều'],
+ [13,'我们爱上中文课','Chúng tôi yêu thích môn tiếng Trung Quốc'],
+ [14,'一个人过年多没意思啊','Một mình đón năm mới thì thật vô vị'],
+ [15,'我想再去一次中国','Em muốn đi Trung Quốc một lần nữa'],
+ ['thi-thu','HSK（二级）模拟试卷','Bài thi mô phỏng HSK (Cấp 2)']
+];
+const file=n=>'hsk2-'+(typeof n==='number'?'bai'+n:n)+'.html';
+const list=document.getElementById('list');
+const cards=LESSONS.map(([n,hz,vi])=>{
+  const a=document.createElement('div'); a.className='item off'; a.dataset.s=(n+' bài '+n+' '+hz+' '+vi).toLowerCase();
+  const num=document.createElement('span'); num.className='num'; num.textContent=typeof n==='number'?n:'试';
+  const t=document.createElement('span'); t.className='t';
+  const h=document.createElement('span'); h.className='hz'; h.textContent=hz;
+  const v=document.createElement('span'); v.className='vi'; v.textContent=(typeof n==='number'?'Bài '+n+' · ':'')+vi;
+  const st=document.createElement('span'); st.className='st'; st.textContent='Đang kiểm tra…';
+  t.append(h,v,st); a.append(num,t); list.append(a);
+  return {n,el:a,st};
+});
+function enable(c){
+  const a=document.createElement('a'); a.href=file(c.n); a.className='item'; a.dataset.s=c.el.dataset.s;
+  while(c.el.firstChild) a.append(c.el.firstChild);
+  c.el.replaceWith(a); c.el=a; c.st.textContent='Vào làm bài →';
+}
+cards.forEach(c=>{
+  fetch(file(c.n),{method:'HEAD',cache:'no-store'})
+    .then(r=>{ if(r.ok) enable(c); else c.st.textContent='Sắp có'; })
+    .catch(()=>{ c.st.textContent='Sắp có'; });
+});
+document.getElementById('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  cards.forEach(c=>{ c.el.style.display=!q||c.el.dataset.s.includes(q)?'':'none'; });
+});
+}
+</script>
+</body>
+</html>
