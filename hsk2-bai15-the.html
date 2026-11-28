@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK 2 – Bài 15: Thẻ ôn tập</title>
+<style>
+:root{--bg1:#fff7ef;--bg2:#ffe3c7;--card:#fff;--ink:#2a1a0e;--ink2:#4f3a2a;--muted:#7a6553;--line:#f1d5ba;--acc:#e8782a;--acc-d:#b4561a;--on-acc:#fff;--soft:#fff1e3;--ok:#1b6e3e;--okbg:#e1f3e7;--teal:#13806f;--tealbg:#e0f3ef;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg1:#1c140d;--bg2:#2a1d12;--card:#261b12;--ink:#f6ebe1;--ink2:#dccbbb;--muted:#b09a87;--line:#4a3726;--acc:#f19a5a;--acc-d:#ffbf8f;--on-acc:#22160c;--soft:#33251a;--ok:#7fd9a1;--okbg:#18351f;--teal:#6fd6c4;--tealbg:#16302b;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(var(--bg1),var(--bg2)) fixed;background-color:var(--bg2);color:var(--ink);font:16px/1.5 "Segoe UI","Noto Sans","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 36px}
+.backlink{display:inline-block;color:var(--acc-d);font-weight:700;text-decoration:none;padding:6px 0}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:4px 0 2px;color:var(--teal)}
+h1 .zh{display:block;font-size:.66em;color:var(--acc-d);margin-top:4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button,.opts button{font:inherit;font-size:14.5px;min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.track{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:var(--teal);width:0;transition:width .3s}
+.scene{perspective:1400px}
+.card{position:relative;width:100%;min-height:clamp(330px,52vh,420px);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1);cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;display:block}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:var(--card);color:var(--ink);border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(120,60,10,.14);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 34px;text-align:center;overflow:auto}
+.back{transform:rotateY(180deg)}
+.tag{position:absolute;top:12px;left:14px;font-size:12.5px;font-weight:700;color:var(--teal);background:var(--tealbg);padding:2px 10px;border-radius:999px}
+.mk{position:absolute;top:12px;right:14px;font-size:12.5px;font-weight:700;color:var(--ok)}
+.hz{font-weight:600;line-height:1.2;color:var(--acc-d)}
+.big{font-size:clamp(56px,15vw,96px)}
+.mid{font-size:clamp(24px,6vw,34px)}
+.vi{font-size:clamp(21px,5vw,28px);font-weight:700}
+.py{font-size:20px;color:var(--ink2);margin:6px 0 2px}
+.pos{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.mean{font-size:21px;font-weight:700;margin-bottom:12px}
+.ex{border-top:1px dashed var(--line);padding-top:10px;width:100%;max-width:520px}
+.ex .c{font-size:19px;font-weight:600}.ex .p{font-size:13.5px;color:var(--muted)}.ex .v{font-size:15px}
+.note{margin-top:10px;font-size:14px;color:var(--ink2);background:var(--soft);border-radius:10px;padding:6px 10px;max-width:520px}
+.hint{position:absolute;bottom:10px;font-size:12.5px;color:var(--muted)}
+.say{position:absolute;bottom:8px;right:12px;font:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--teal);border-radius:999px;padding:4px 10px;cursor:pointer}
+.ctl{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:8px;margin-top:16px}
+.ctl button{font:inherit;font-weight:700;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ctl .no{border-color:#e7b8a3}
+.ctl .yes{background:var(--teal);border-color:var(--teal);color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.done{text-align:center;padding:40px 10px;background:var(--card);border-radius:20px;border:1px solid var(--line)}
+.keys{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* Chữ Hán: KaiTi */
+.hz,.ex .c,h1 .zh{font-family:"KaiTi","楷体","STKaiti","华文楷体","Kaiti SC","Kaiti TC","BiauKai","AR PL UKai CN",serif;font-weight:400}
+@media(max-width:520px){.ctl{grid-template-columns:1fr 1fr}.ctl #prev{order:3}.ctl #next{order:4}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="./">← Mục lục các bài</a>
+  <h1 id="h1"></h1>
+  <p class="sub">Thẻ ôn tập theo Giáo trình New HSK 2. Bấm vào thẻ để lật, đánh dấu thẻ đã thuộc để theo dõi tiến độ.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar"><span id="pos"></span><div class="track"><div class="fill" id="fill"></div></div><span id="known"></span></div>
+  <div id="stage"></div>
+  <div class="ctl" id="ctl">
+    <button id="prev" type="button" aria-label="Thẻ trước">← Trước</button>
+    <button class="no" id="no" type="button">Chưa thuộc</button>
+    <button class="yes" id="yes" type="button">Đã thuộc ✓</button>
+    <button id="next" type="button" aria-label="Thẻ sau">Sau →</button>
+  </div>
+  <div class="opts">
+    <button id="dir" type="button">Mặt trước: Tiếng Trung</button>
+    <button id="shuf" type="button">Xáo thẻ</button>
+    <button id="only" type="button">Chỉ ôn thẻ chưa thuộc: Tắt</button>
+    <button id="reset" type="button">Xóa đánh dấu</button>
+  </div>
+  <p class="keys">Máy tính: phím cách để lật thẻ · ← → chuyển thẻ · 1 chưa thuộc · 2 đã thuộc</p>
+</div>
+<script>
+{
+const LESSON_ID='bai15', LESSON_LABEL='Bài 15', LESSON_ZH='我想再去一次中国', LESSON_VI='Em muốn đi Trung Quốc một lần nữa';
+const VOCAB=[
+["姓名","xìngmíng","danh từ","họ tên","请大家写上姓名。","Qǐng dàjiā xiěshang xìngmíng.","Mời các em viết họ tên mình vào.","姓 = họ; 名 = tên.",1],
+["出国","chūguó","động từ","ra nước ngoài, xuất ngoại","考完试了，我现在可以出国旅游了。","Kǎowán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.","Thi xong rồi, bây giờ mình có thể đi du lịch nước ngoài được rồi.","回国 = về nước.",2],
+["门票","ménpiào","danh từ","vé vào cửa","我还在网上买好颐和园的门票了呢。","Wǒ hái zài wǎngshang mǎihǎo Yíhé Yuán de ménpiào le ne.","Mình còn mua sẵn vé vào cổng Di Hoà Viên trên mạng rồi đây này.","",2],
+["高中","gāozhōng","danh từ","cấp ba, trung học phổ thông","我的高中同学就在颐和园上班。","Wǒ de gāozhōng tóngxué jiù zài Yíhé Yuán shàngbān.","Bạn học thời phổ thông trung học của mình đang làm việc ngay tại Di Hoà Viên.","初中 = cấp hai; 小学 = tiểu học.",2],
+["出门","chūmén","động từ","ra ngoài, rời nhà","出门旅游，多个朋友多条路。","Chūmén lǚyóu, duō ge péngyou duō tiáo lù.","Đi du lịch, thêm một người bạn là thêm một con đường.","Thành ngữ: 多个朋友多条路.",2],
+["路","lù","danh từ","con đường","多个朋友多条路。","Duō ge péngyou duō tiáo lù.","Thêm một người bạn là thêm một con đường.","Lượng từ: 一条路.",2],
+["颐和园","Yíhé Yuán","danh từ riêng","Di Hoà Viên (ở Bắc Kinh)","我想去颐和园。","Wǒ xiǎng qù Yíhé Yuán.","Tôi muốn đi Di Hoà Viên.","",2],
+["机场","jīchǎng","danh từ","sân bay","还是我送你去的机场呢。","Háishi wǒ sòng nǐ qù de jīchǎng ne.","Chính là mình tiễn bạn ra sân bay mà.","",3],
+["机票","jīpiào","danh từ","vé máy bay","我记得你那次的机票很便宜。","Wǒ jìde nǐ nà cì de jīpiào hěn piányi.","Mình nhớ lần đó vé máy bay của bạn rẻ lắm.","飞机票 nói tắt.",3],
+["飞","fēi","động từ","bay","想到就要飞北京了，我还是很高兴的。","Xiǎngdào jiù yào fēi Běijīng le, wǒ háishi hěn gāoxìng de.","Nghĩ đến việc sắp được bay đến Bắc Kinh là mình vẫn thấy rất háo hức.","飞机 = máy bay.",3],
+["好像","hǎoxiàng","động từ","dường như, giống như, hình như","家月说我们好像小鸟。","Jiāyuè shuō wǒmen hǎoxiàng xiǎoniǎo.","Gia Nguyệt nói chúng tôi giống như đôi chim nhỏ.","",4],
+["鸟","niǎo","danh từ","con chim","你看，那只小鸟多漂亮啊！","Nǐ kàn, nà zhī xiǎoniǎo duō piàoliang a!","Bạn xem, con chim nhỏ kia đẹp quá!","Lượng từ: 一只鸟.",4]
+];
+const GRAMMAR=[
+["Bổ ngữ động lượng (1)","Động từ + số từ + 次","我想去中国，虽然去过一次，但是很想再去一次。","Wǒ xiǎng qù Zhōngguó, suīrán qùguo yí cì, dànshì hěn xiǎng zài qù yí cì.","Em rất muốn đi Trung Quốc, tuy đã từng đi một lần rồi nhưng rất muốn đi thêm một lần nữa.","Biểu thị số lần xảy ra của động tác."],
+["Động lượng + tên người/địa danh","Đgt + 一次 + địa danh / Đgt + địa danh + 一次","我要再去一次北京。","Wǒ yào zài qù yí cì Běijīng.","Mình muốn đi Bắc Kinh một lần nữa.","安妮去过一次北京。李文见了杨同乐两次。"],
+["Bổ ngữ động lượng (2)","Đgt + số lần + vật / Đgt + đại từ + số lần","因为我想再吃一次烤鸭，再喝一次奶茶。","Yīnwèi wǒ xiǎng zài chī yí cì kǎoyā, zài hē yí cì nǎichá.","Vì mình muốn ăn vịt quay một lần nữa, uống trà sữa một lần nữa.","Tân ngữ đại từ đứng trước: 我想找他一次。"],
+["Câu chữ 有 (2)","有 + cụm số lượng","你有一年没回国了吧？","Nǐ yǒu yì nián méi huí guó le ba?","Bạn cũng cả năm rồi chưa về nước nhỉ?","Biểu thị sự việc đạt đến một số lượng nhất định."],
+["有 + số lượng (ví dụ)","有 + số/thời gian + …","你女儿今年有10岁了吗？","Nǐ nǚ'ér jīnnián yǒu shí suì le ma?","Con gái bạn năm nay đã 10 tuổi chưa?","我有一个月没给家里打电话了。"],
+["再 (lặp lại trong tương lai)","再 + động từ + 一次","我想再去一次中国。","Wǒ xiǎng zài qù yí cì Zhōngguó.","Em muốn đi Trung Quốc một lần nữa.","再 dùng cho việc chưa xảy ra."]
+];
+const SENT=[
+["考试就要开始了，请大家写上姓名，写好后就可以做题了。","Kǎoshì jiù yào kāishǐ le, qǐng dàjiā xiěshang xìngmíng, xiěhǎo hòu jiù kěyǐ zuò tí le.","Sắp bắt đầu vào giờ thi rồi, mời các em viết họ tên mình vào, viết xong là có thể làm bài.",1],
+["老师，我做完了。——老师，我也做完了。","Lǎoshī, wǒ zuòwán le. — Lǎoshī, wǒ yě zuòwán le.","Thưa cô, em làm xong rồi ạ. — Thưa cô, em cũng làm xong rồi ạ.",1],
+["……对了，你们考完试想做什么？","……Duìle, nǐmen kǎowán shì xiǎng zuò shénme?","…Đúng rồi, thi xong các em muốn làm gì?",1],
+["我很想去中国，虽然去过一次，但是很想再去一次。","Wǒ hěn xiǎng qù Zhōngguó, suīrán qùguo yí cì, dànshì hěn xiǎng zài qù yí cì.","Em rất muốn đi Trung Quốc, tuy đã từng đi một lần rồi nhưng em rất muốn đi thêm một lần nữa.",1],
+["不错，到中国后你就可以经常说中文了。","Búcuò, dào Zhōngguó hòu nǐ jiù kěyǐ jīngcháng shuō Zhōngwén le.","Tốt lắm, sau khi đến Trung Quốc em có thể thường xuyên nói tiếng Trung Quốc rồi.",1],
+["考完试了，我现在可以出国旅游了。","Kǎowán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.","Thi xong rồi, bây giờ mình có thể đi du lịch nước ngoài được rồi.",2],
+["我要再去一次北京。","Wǒ yào zài qù yí cì Běijīng.","Mình muốn đi Bắc Kinh một lần nữa.",2],
+["因为我想再吃一次烤鸭，再喝一次奶茶，再去北京大学看一次电影……","Yīnwèi wǒ xiǎng zài chī yí cì kǎoyā, zài hē yí cì nǎichá, zài qù Běijīng Dàxué kàn yí cì diànyǐng……","Vì mình muốn ăn vịt quay một lần nữa, uống trà sữa một lần nữa, muốn đến Đại học Bắc Kinh xem phim một lần nữa…",2],
+["我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。","Wǒ de gāozhōng tóngxué jiù zài Yíhé Yuán shàngbān, kěyǐ ràng tā gěi nǐ hǎohǎo jièshào jièshào.","Bạn học thời phổ thông trung học của mình đang làm việc ngay tại Di Hoà Viên, có thể bảo cậu ấy giới thiệu thật kỹ cho bạn.",2],
+["太好了！出门旅游，多个朋友多条路。","Tài hǎo le! Chūmén lǚyóu, duō ge péngyou duō tiáo lù.","Tuyệt quá! Đi du lịch, thêm một người bạn là thêm một con đường.",2],
+["李文，你有一年没回国了吧？——不到一年。我六月的时候回去了一次。","Lǐ Wén, nǐ yǒu yì nián méi huí guó le ba? — Bú dào yì nián. Wǒ Liùyuè de shíhou huíqùle yí cì.","Lý Văn, bạn cũng cả năm rồi chưa về nước lần nào nhỉ? — Chưa đến một năm đâu. Hồi tháng Sáu mình có về một lần mà.",3],
+["我怎么忘了？还是我送你去的机场呢。","Wǒ zěnme wàng le? Háishi wǒ sòng nǐ qù de jīchǎng ne.","Sao mình lại quên mất nhỉ? Chính là mình tiễn bạn ra sân bay mà.",3],
+["这次的机票虽然有点儿贵，但想到就要飞北京了，我还是很高兴的。","Zhè cì de jīpiào suīrán yǒudiǎnr guì, dàn xiǎngdào jiù yào fēi Běijīng le, wǒ háishi hěn gāoxìng de.","Vé máy bay lần này tuy hơi đắt một chút, nhưng cứ nghĩ đến việc sắp được bay đến Bắc Kinh là mình vẫn thấy rất háo hức.",3],
+["我六月的时候回过一次北京，现在有半年多没回去了，我有点儿想家。","Wǒ Liùyuè de shíhou huíguo yí cì Běijīng, xiànzài yǒu bàn nián duō méi huíqù le, wǒ yǒudiǎnr xiǎng jiā.","Hồi tháng Sáu tôi từng về Bắc Kinh một lần, đến nay đã hơn nửa năm chưa về rồi, tôi thấy hơi nhớ nhà.",4],
+["就要过年了，我要回家过年。家月这次也要去北京，我们都是星期五的飞机。","Jiù yào guònián le, wǒ yào huí jiā guònián. Jiāyuè zhè cì yě yào qù Běijīng, wǒmen dōu shì Xīngqīwǔ de fēijī.","Năm mới sắp đến rồi, tôi phải về nhà đón Tết thôi. Lần này Gia Nguyệt cũng đi Bắc Kinh, chúng tôi đều đi chuyến bay ngày thứ Sáu.",4],
+["家月说我们好像小鸟，一起飞到北京，再一起飞回这里。","Jiāyuè shuō wǒmen hǎoxiàng xiǎoniǎo, yìqǐ fēidào Běijīng, zài yìqǐ fēihuí zhèlǐ.","Gia Nguyệt nói chúng tôi giống như đôi chim nhỏ vậy, cùng nhau bay đến Bắc Kinh rồi lại cùng nhau bay trở về đây.",4]
+];
+
+const KEYSTORE='hsk2_cards_'+LESSON_ID;
+document.getElementById('h1').innerHTML='';
+document.getElementById('h1').append('Thẻ ôn tập – '+LESSON_LABEL);
+const zh=document.createElement('span'); zh.className='zh'; zh.textContent=LESSON_ZH+' · '+LESSON_VI; document.getElementById('h1').append(zh);
+const all=[
+ ...VOCAB.map((v,i)=>({id:'v'+i,k:'v',bk:v[8],d:v})),
+ ...GRAMMAR.map((s,i)=>({id:'g'+i,k:'g',bk:0,d:s})),
+ ...SENT.map((t,i)=>({id:'s'+i,k:'s',bk:t[3],d:t}))
+];
+const decks=[
+ {n:'Từ mới',f:c=>c.k==='v'},
+ {n:'Cấu trúc câu',f:c=>c.k==='g'},
+ {n:'Câu trong bài khóa',f:c=>c.k==='s'},
+ {n:'Trộn tất cả',f:()=>true}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let known={}; try{known=JSON.parse(localStorage.getItem(KEYSTORE)||'{}')||{};}catch(e){}
+function save(){
+  try{localStorage.setItem(KEYSTORE,JSON.stringify(known));
+    const R=JSON.parse(localStorage.getItem('hsk2_results')||'{}'); R[LESSON_ID+'-the']={known:all.filter(c=>known[c.id]).length,total:all.length,at:Date.now()}; localStorage.setItem('hsk2_results',JSON.stringify(R));}catch(e){}
+}
+let deck=0,list=[],idx=0,flipped=false,zhFront=true,onlyNew=false;
+const $=id=>document.getElementById(id);
+const canSay='speechSynthesis' in window;
+function say(text){ if(!canSay) return; try{speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text.replace(/——/g,'，')); u.lang='zh-CN'; u.rate=.85; const v=speechSynthesis.getVoices().find(x=>/^zh(-|_)?(CN|Hans)?/i.test(x.lang)); if(v) u.voice=v; speechSynthesis.speak(u);}catch(e){} }
+function build(shuffle){
+  list=all.filter(decks[deck].f); if(onlyNew) list=list.filter(c=>!known[c.id]);
+  if(shuffle) for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+  idx=0; flipped=false; render();
+}
+const ex=(c,p,v)=>`<div class="ex"><div class="c">${esc(c)}</div><div class="p">${esc(p)}</div><div class="v">${esc(v)}</div></div>`;
+function faces(c){
+  const d=c.d;
+  if(c.k==='v'){
+    const front=zhFront?`<div class="hz big">${esc(d[0])}</div>`:`<div class="vi">${esc(d[3])}</div><div class="pos">${esc(d[2])}</div>`;
+    const back=`<div class="hz mid">${esc(d[0])}</div><div class="py">${esc(d[1])}</div><div class="pos">${esc(d[2])}</div><div class="mean">${esc(d[3])}</div>${ex(d[4],d[5],d[6])}${d[7]?`<div class="note">💡 ${esc(d[7])}</div>`:''}`;
+    return [front,back,'Từ mới · Bài khóa '+c.bk,d[0],d[4]];
+  }
+  if(c.k==='g'){
+    const front=zhFront?`<div class="hz mid">${esc(d[1])}</div><div class="note">Cấu trúc này dùng để làm gì?</div>`:`<div class="vi">${esc(d[0])}</div><div class="note">Nhớ lại cấu trúc và một câu ví dụ</div>`;
+    const back=`<div class="mean">${esc(d[0])}</div><div class="hz" style="font-size:clamp(19px,4.5vw,26px)">${esc(d[1])}</div>${ex(d[2],d[3],d[4])}${d[5]?`<div class="note">💡 ${esc(d[5])}</div>`:''}`;
+    return [front,back,'Cấu trúc câu',d[2],d[2]];
+  }
+  const front=zhFront?`<div class="hz mid">${esc(d[0])}</div>`:`<div class="vi">${esc(d[2])}</div>`;
+  const back=`<div class="hz mid">${esc(d[0])}</div><div class="py">${esc(d[1])}</div><div class="mean" style="margin-top:10px">${esc(d[2])}</div>`;
+  return [front,back,'Câu · Bài khóa '+c.bk,d[0],d[0]];
+}
+function render(){
+  $('tabs').innerHTML=decks.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===deck}">${esc(d.n)}</button>`).join('');
+  const pool=all.filter(decks[deck].f), k=pool.filter(c=>known[c.id]).length;
+  $('known').textContent='Đã thuộc '+k+'/'+pool.length; $('fill').style.width=(pool.length?k/pool.length*100:0)+'%';
+  if(!list.length){ $('pos').textContent=''; $('stage').innerHTML='<div class="done"><div class="vi">太好了！Bạn đã thuộc hết thẻ trong bộ này.</div><p>Tắt “Chỉ ôn thẻ chưa thuộc” hoặc bấm “Xóa đánh dấu” để ôn lại.</p></div>'; $('ctl').style.visibility='hidden'; return; }
+  $('ctl').style.visibility='visible';
+  const c=list[idx],[f,b,tag,sf,sb]=faces(c); $('pos').textContent=(idx+1)+'/'+list.length;
+  const mark=known[c.id]?'✓ Đã thuộc':'';
+  const sbtn=canSay?'<span class="say" role="button" tabindex="0" data-s="1">🔊 Nghe</span>':'';
+  $('stage').innerHTML=`<div class="scene"><button type="button" class="card${flipped?' flip':''}" id="card" aria-label="Lật thẻ"><div class="face front"><span class="tag">${esc(tag)}</span><span class="mk">${mark}</span>${f}<span class="hint">Bấm vào thẻ để xem mặt sau</span>${zhFront?sbtn:''}</div><div class="face back"><span class="tag">${esc(tag)}</span><span class="mk">${mark}</span>${b}${sbtn}</div></button></div>`;
+  $('card').onclick=e=>{ const s=e.target.closest('.say'); if(s){ e.stopPropagation(); say(flipped?sb:sf); return; } flip(); };
+}
+function flip(){ flipped=!flipped; const el=$('card'); if(el) el.classList.toggle('flip',flipped); }
+function go(n){ if(!list.length) return; idx=(idx+n+list.length)%list.length; flipped=false; render(); }
+function mark(v){ if(!list.length) return; const c=list[idx]; if(v) known[c.id]=1; else delete known[c.id]; save();
+  if(onlyNew&&v){ list.splice(idx,1); if(idx>=list.length) idx=0; flipped=false; render(); } else go(1); }
+$('tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; deck=+b.dataset.i; build(false); };
+$('prev').onclick=()=>go(-1); $('next').onclick=()=>go(1); $('yes').onclick=()=>mark(true); $('no').onclick=()=>mark(false);
+$('shuf').onclick=()=>build(true);
+$('dir').onclick=()=>{ zhFront=!zhFront; $('dir').textContent='Mặt trước: '+(zhFront?'Tiếng Trung':'Tiếng Việt'); flipped=false; render(); };
+$('only').onclick=()=>{ onlyNew=!onlyNew; $('only').textContent='Chỉ ôn thẻ chưa thuộc: '+(onlyNew?'Bật':'Tắt'); build(false); };
+$('reset').onclick=()=>{ all.filter(decks[deck].f).forEach(c=>delete known[c.id]); save(); build(false); };
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('.opts,.tabs,.ctl')&&(e.key===' '||e.key==='Enter')) return;
+  if(e.key===' '){ e.preventDefault(); flip(); } else if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1);
+  else if(e.key==='1') mark(false); else if(e.key==='2') mark(true);
+});
+if(canSay) try{speechSynthesis.getVoices();}catch(e){}
+save(); build(false);
+}
+</script>
+</body>
+</html>
